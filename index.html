@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kanika 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rose: #f472b6;
+  --violet: #a855f7;
+  --indigo: #6366f1;
+  --lavender: #c4b5fd;
+  --soft: #fdf4ff;
+  --glow: rgba(168,85,247,0.35);
+  --card: rgba(255,255,255,0.08);
+  --border: rgba(196,181,253,0.25);
+  --text: #fdf4ff;
+  --muted: rgba(253,244,255,0.6);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0d0018;
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--rose);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: screen;
+}
+#cursor-trail {
+  position: fixed;
+  width: 30px; height: 30px;
+  border: 1.5px solid var(--lavender);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transition: transform 0.4s ease, left 0.12s ease, top 0.12s ease;
+  opacity: 0.5;
+}
+
+/* ---- STARS BG ---- */
+#stars-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---- LOADER ---- */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #0d0018;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transition: opacity 1.2s ease;
+}
+#loader .loader-heart {
+  font-size: 4em;
+  animation: heartbeat 1s ease-in-out infinite;
+}
+#loader p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--lavender);
+  font-size: 1.3em;
+  letter-spacing: 2px;
+}
+.loader-bar {
+  width: 180px;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose), var(--violet));
+  border-radius: 10px;
+  animation: fillBar 2.5s ease forwards;
+}
+@keyframes fillBar { from { width: 0%; } to { width: 100%; } }
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+/* ---- NAV ---- */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: rgba(13,0,24,0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.82em;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 30px;
+  transition: 0.3s;
+  font-weight: 500;
+}
+nav a:hover, nav a.active {
+  color: #fff;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.nav-controls {
+  display: flex; gap: 8px; margin-left: 20px;
+}
+.nav-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 13px;
+  border-radius: 30px;
+  font-size: 0.82em;
+  cursor: none;
+  transition: 0.3s;
+  letter-spacing: 1px;
+}
+.nav-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+/* ---- MAIN ---- */
+main { position: relative; z-index: 1; }
+
+/* ---- SECTION COMMON ---- */
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 60px;
+  position: relative;
+}
+
+/* ---- HERO ---- */
+#hero {
+  text-align: center;
+  gap: 20px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3em, 10vw, 7em);
+  line-height: 1;
+  background: linear-gradient(135deg, #f9a8d4, #c084fc, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+  background-size: 200%;
+}
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 1.1em;
+  letter-spacing: 2px;
+}
+.typewriter-wrap {
+  min-height: 2em;
+  font-size: 1.1em;
+  color: var(--lavender);
+  letter-spacing: 1px;
+}
+.cursor-blink {
+  display: inline-block;
+  width: 2px; height: 1.1em;
+  background: var(--rose);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 0.8s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-counter {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 36px;
+  backdrop-filter: blur(10px);
+  margin-top: 10px;
+}
+.hero-counter .days {
+  font-family: 'Playfair Display', serif;
+  font-size: 3em;
+  background: linear-gradient(135deg, var(--rose), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.hero-counter .label { color: var(--muted); font-size: 0.85em; letter-spacing: 2px; margin-top: 4px; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: 2px;
+  animation: bounce 2s ease-in-out infinite;
+}
+.scroll-hint::after {
+  content: '↓';
+  font-size: 1.4em;
+  color: var(--lavender);
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* ---- GLOW ORBS ---- */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.orb-1 { width: 400px; height: 400px; background: rgba(168,85,247,0.2); top: -100px; left: -100px; }
+.orb-2 { width: 300px; height: 300px; background: rgba(244,114,182,0.18); bottom: -80px; right: -60px; }
+.orb-3 { width: 250px; height: 250px; background: rgba(99,102,241,0.2); top: 30%; left: 40%; }
+
+/* ---- LOVE NOTES SECTION ---- */
+#notes { gap: 30px; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8em, 5vw, 2.8em);
+  text-align: center;
+  margin-bottom: 10px;
+}
+.section-title span { color: var(--rose); font-style: italic; }
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  max-width: 780px;
+  width: 100%;
+}
+.note-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 20px;
+  backdrop-filter: blur(12px);
+  cursor: none;
+  transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), border-color 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.note-card::before {
+  content: '';
+  position: absolute;
+  top: -40%; left: -40%;
+  width: 180%; height: 180%;
+  background: radial-gradient(circle, rgba(244,114,182,0.07) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.note-card:hover::before { opacity: 1; }
+.note-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--rose);
+  box-shadow: 0 20px 40px rgba(244,114,182,0.15);
+}
+.note-icon { font-size: 2em; margin-bottom: 10px; }
+.note-card p { color: var(--muted); line-height: 1.7; font-size: 0.95em; }
+
+/* Flip card for surprise */
+.flip-card {
+  perspective: 900px;
+  cursor: none;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(.34,1.56,.64,1);
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 10px;
+}
+.flip-front {
+  background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(244,114,182,0.1));
+  border: 1px solid var(--border);
+}
+.flip-back {
+  background: linear-gradient(135deg, rgba(244,114,182,0.2), rgba(168,85,247,0.15));
+  border: 1px solid rgba(244,114,182,0.4);
+  transform: rotateY(180deg);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #fce7f3;
+  text-align: center;
+}
+.flip-hint { color: var(--muted); font-size: 0.8em; letter-spacing: 1px; }
+
+/* ---- MEMORIES ---- */
+#memories { gap: 30px; }
+.photo-frame {
+  max-width: 360px;
+  width: 100%;
+  position: relative;
+}
+.photo-frame img {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+  border: 2px solid var(--border);
+  transition: transform 0.4s ease;
+}
+.photo-frame:hover img { transform: scale(1.02); }
+.photo-frame .caption {
+  text-align: center;
+  margin-top: 14px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.95em;
+}
+.photo-frame .corner {
+  position: absolute;
+  width: 20px; height: 20px;
+  border-color: var(--rose);
+  border-style: solid;
+  opacity: 0.6;
+}
+.photo-frame .corner.tl { top: -4px; left: -4px; border-width: 2px 0 0 2px; }
+.photo-frame .corner.tr { top: -4px; right: -4px; border-width: 2px 2px 0 0; }
+.photo-frame .corner.bl { bottom: -4px; left: -4px; border-width: 0 0 2px 2px; }
+.photo-frame .corner.br { bottom: -4px; right: -4px; border-width: 0 2px 2px 0; }
+
+/* ---- GAME SECTION ---- */
+#game-section { gap: 20px; }
+.game-wrapper {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px 24px;
+  max-width: 500px;
+  width: 100%;
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+.game-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6em;
+  margin-bottom: 6px;
+}
+.game-meta { color: var(--muted); font-size: 0.9em; margin-bottom: 16px; }
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+  border-radius: 14px;
+  padding: 10px 18px;
+  margin-bottom: 14px;
+  font-size: 0.9em;
+}
+.hud-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hud-label { color: var(--muted); font-size: 0.75em; letter-spacing: 1.5px; text-transform: uppercase; }
+.hud-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5em;
+  color: var(--lavender);
+}
+.hud-val.rose { color: var(--rose); }
+
+#game-arena {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+  display: none;
+}
+/* grid lines */
+#game-arena::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(196,181,253,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196,181,253,0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.target {
+  position: absolute;
+  cursor: none;
+  font-size: 32px;
+  user-select: none;
+  transition: filter 0.1s;
+  animation: bob 0.8s ease-in-out infinite;
+  line-height: 1;
+}
+.target:hover { filter: drop-shadow(0 0 10px var(--rose)); }
+@keyframes bob {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.1); }
+}
+
+.miss-flash {
+  position: absolute;
+  inset: 0;
+  background: rgba(244,114,182,0.08);
+  border-radius: 16px;
+  pointer-events: none;
+  opacity: 0;
+  animation: missFlash 0.3s ease forwards;
+}
+@keyframes missFlash { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+.score-pop {
+  position: absolute;
+  font-weight: 700;
+  color: var(--rose);
+  font-size: 1.3em;
+  pointer-events: none;
+  animation: popUp 0.7s ease forwards;
+  z-index: 10;
+  text-shadow: 0 0 10px var(--rose);
+}
+@keyframes popUp {
+  0% { opacity: 1; transform: translateY(0) scale(1.2); }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.8); }
+}
+
+.game-btn {
+  background: linear-gradient(135deg, var(--rose), var(--violet));
+  border: none;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: none;
+  letter-spacing: 1px;
+  transition: 0.3s;
+  box-shadow: 0 0 20px rgba(244,114,182,0.3);
+}
+.game-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(244,114,182,0.5); }
+
+.level-badge {
+  display: inline-block;
+  background: rgba(168,85,247,0.2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.8em;
+  color: var(--lavender);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+#game-result {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--lavender);
+  font-size: 1.05em;
+  line-height: 1.6;
+  min-height: 40px;
+  margin-top: 10px;
+}
+.hi-score { color: var(--rose); font-size: 0.85em; margin-top: 4px; }
+
+/* ---- FINAL ---- */
+#finale { gap: 24px; text-align: center; }
+.finale-msg {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4em, 5vw, 2em);
+  line-height: 1.5;
+  max-width: 500px;
+  font-style: italic;
+  color: var(--lavender);
+}
+.finale-msg span { color: var(--rose); -webkit-text-fill-color: var(--rose); }
+.sign {
+  color: var(--muted);
+  font-size: 0.9em;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+.confetti-btn {
+  background: transparent;
+  border: 1.5px solid var(--rose);
+  color: var(--rose);
+  padding: 12px 28px;
+  border-radius: 30px;
+  cursor: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95em;
+  letter-spacing: 1px;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+.confetti-btn:hover { background: rgba(244,114,182,0.1); box-shadow: 0 0 20px rgba(244,114,182,0.3); }
+
+/* ---- CONFETTI PIECES ---- */
+.confetti-piece {
+  position: fixed;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9990;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(-10px) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+/* ---- HEART BURST ---- */
+.heart-burst {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9995;
+  font-size: 1.4em;
+  animation: burstOut 0.8s ease forwards;
+}
+@keyframes burstOut {
+  0% { opacity: 1; transform: scale(0.5) translate(0,0); }
+  100% { opacity: 0; transform: scale(1.5) translate(var(--tx), var(--ty)); }
+}
+
+/* ---- FLOATING EMOJIS ---- */
+.floater {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 0;
+}
+@keyframes floatUp {
+  0% { opacity: 0.9; transform: translateX(0); }
+  50% { transform: translateX(20px); }
+  100% { opacity: 0; transform: translateY(-110vh) translateX(-10px); }
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 520px) {
+  nav { flex-wrap: wrap; gap: 5px; }
+  .notes-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- Stars Canvas -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-heart">💜</div>
+  <p>just for you, kanika...</p>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar" style="display:none;">
+  <a href="#hero" onclick="scrollTo('hero')">Home</a>
+  <a href="#notes" onclick="scrollTo('notes')">Notes</a>
+  <a href="#memories" onclick="scrollTo('memories')">Us</a>
+  <a href="#game-section" onclick="scrollTo('game-section')">Game</a>
+  <a href="#finale" onclick="scrollTo('finale')">Secret</a>
+  <div class="nav-controls">
+    <button class="nav-btn" onclick="toggleMusic()" id="music-btn">♪ Play</button>
+  </div>
+</nav>
+
+<!-- AUDIO -->
+<audio id="bg-music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== MAIN ===== -->
+<main style="display:none;" id="main-content">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-sub">a little corner of the internet</div>
+  <div class="hero-title">Kanika</div>
+
+  <div class="typewriter-wrap">
+    <span id="tw-text"></span><span class="cursor-blink"></span>
+  </div>
+
+  <div class="hero-counter">
+    <div class="days" id="day-count">…</div>
+    <div class="label">DAYS OF SOMETHING BEAUTIFUL</div>
+    <div style="color:var(--muted);font-size:0.8em;margin-top:6px;">since October 18, 2025 ✨</div>
+  </div>
+
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- LOVE NOTES -->
+<section id="notes">
+  <div class="orb orb-2" style="top:10%;right:-80px;bottom:auto;"></div>
+  <div class="section-title">Little <span>love notes</span> for you</div>
+  <p style="color:var(--muted);font-size:0.9em;margin-bottom:24px;letter-spacing:1px;">tap the cards ✨</p>
+
+  <div class="notes-grid">
+    <!-- Flip card 1 -->
+    <div class="flip-card note-card" style="padding:0;background:transparent;border:none;" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="note-icon">🌙</div>
+          <p>Good night texts feel different now...</p>
+          <div class="flip-hint">flip me ✨</div>
+        </div>
+        <div class="flip-back">
+          "Knowing you're the last thing I think about before I sleep makes everything softer."
+        </div>
+      </div>
+    </div>
+
+    <!-- Flip card 2 -->
+    <div class="flip-card note-card" style="padding:0;background:transparent;border:none;" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="note-icon">🌸</div>
+          <p>Some people change the vibe of a room...</p>
+          <div class="flip-hint">flip me ✨</div>
+        </div>
+        <div class="flip-back">
+          "You change mine. Every time, without trying. That's rare."
+        </div>
+      </div>
+    </div>
+
+    <!-- Flip card 3 -->
+    <div class="flip-card note-card" style="padding:0;background:transparent;border:none;" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="note-icon">✨</div>
+          <p>You make ordinary days feel like...?</p>
+          <div class="flip-hint">flip me ✨</div>
+        </div>
+        <div class="flip-back">
+          "...like something worth writing about. You're my favourite plot twist."
+        </div>
+      </div>
+    </div>
+
+    <!-- Flip card 4 -->
+    <div class="flip-card note-card" style="padding:0;background:transparent;border:none;" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="note-icon">💜</div>
+          <p>I keep thinking about the future...</p>
+          <div class="flip-hint">flip me ✨</div>
+        </div>
+        <div class="flip-back">
+          "And somehow you're already in every version of it. That says everything."
+        </div>
+      </div>
+    </div>
+
+    <!-- Static note -->
+    <div class="note-card" onclick="burstHearts(event)" style="grid-column: span 1;">
+      <div class="note-icon">🧸</div>
+      <p>You are my calm in every chaos, my favourite hello, and the hardest goodbye I never want to say.</p>
+    </div>
+
+    <!-- Static note -->
+    <div class="note-card" onclick="burstHearts(event)" style="grid-column: span 1;">
+      <div class="note-icon">🌹</div>
+      <p>I didn't know what "favourite person" really meant until I met you. Now I do.</p>
+    </div>
+  </div>
+</section>
+
+<!-- US / MEMORIES -->
+<section id="memories">
+  <div class="orb orb-1" style="top:auto;bottom:-80px;left:auto;right:-60px;"></div>
+  <div class="section-title">Just <span>us</span></div>
+
+  <div class="photo-frame">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+    <img src="https://cdn.discordapp.com/attachments/800720084355252246/1486849894873305149/IMG_7062.png?ex=69c7a91f&is=69c6579f&hm=947fa34d2952aca7c3fc37edc57f495238ea9354e0ec10c0f4797b64ec3a97a2&" alt="Us" onerror="this.style.display='none';document.getElementById('photo-fallback').style.display='block'">
+    <div id="photo-fallback" style="display:none;background:var(--card);border-radius:16px;height:240px;display:none;align-items:center;justify-content:center;font-size:3em;">💜</div>
+    <div class="caption">you + me = 🥺</div>
+  </div>
+
+  <div style="max-width:420px;text-align:center;margin-top:30px;">
+    <p style="color:var(--muted);line-height:1.8;font-size:1.05em;">
+      Every memory with you feels like the beginning of a song I don't want to end.<br>
+      <span style="color:var(--lavender);font-family:'Playfair Display',serif;font-style:italic;">— Hardik</span>
+    </p>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game-section">
+  <div class="section-title">Catch <span>the teddy!</span></div>
+  <p style="color:var(--muted);font-size:0.9em;margin-bottom:20px;">level up as you score higher 🧸</p>
+
+  <div class="game-wrapper">
+    <div class="game-hud">
+      <div class="hud-item">
+        <div class="hud-label">Score</div>
+        <div class="hud-val rose" id="g-score">0</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Time</div>
+        <div class="hud-val" id="g-time">15</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Level</div>
+        <div class="hud-val" id="g-level">1</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Best</div>
+        <div class="hud-val" id="g-best">0</div>
+      </div>
+    </div>
+
+    <div id="game-arena" onclick="arenaMiss(event)">
+      <div id="teddy-target" class="target" onclick="catchTeddy(event)">🧸</div>
+    </div>
+
+    <div id="game-controls">
+      <button class="game-btn" id="game-start-btn" onclick="startGame()">Start Game 💜</button>
+    </div>
+
+    <div id="game-result"></div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section id="finale">
+  <div class="orb orb-1" style="top:10%;left:10%;opacity:0.5;"></div>
+  <div class="orb orb-2" style="bottom:10%;right:10%;opacity:0.5;"></div>
+
+  <div class="section-title">One last <span>thing...</span></div>
+
+  <div class="finale-msg">
+    "I love you, Kanika.<br>
+    Not just on good days —<br>
+    <span>every single one of them.</span>"
+  </div>
+
+  <div class="sign">— Hardik, always 💜</div>
+
+  <button class="confetti-btn" onclick="fireConfetti()">✨ Celebrate us ✨</button>
+</section>
+
+</main>
+
+<script>
+// ======= CURSOR =======
+const cur = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx - 6 + 'px';
+  cur.style.top = my - 6 + 'px';
+  trail.style.left = mx - 15 + 'px';
+  trail.style.top = my - 15 + 'px';
+});
+document.addEventListener('mousedown', () => cur.style.transform = 'scale(1.8)');
+document.addEventListener('mouseup', () => cur.style.transform = 'scale(1)');
+
+// ======= STARS =======
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.3,
+      alpha: Math.random(),
+      speed: Math.random() * 0.008 + 0.002,
+      twinklePhase: Math.random() * Math.PI * 2
+    });
+  }
+}
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.twinklePhase += s.speed;
+    const a = 0.3 + 0.7 * (Math.sin(s.twinklePhase) * 0.5 + 0.5);
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(220,200,255,${a})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+resizeCanvas(); initStars(); drawStars();
+
+// ======= LOADER =======
+setTimeout(() => {
+  document.getElementById('loader').style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+    document.getElementById('navbar').style.display = 'flex';
+    initTypewriter();
+    updateCounter();
+  }, 1200);
+}, 2800);
+
+// ======= TYPEWRITER =======
+const phrases = [
+  "From Hardik, with love ✨",
+  "My favourite person 💜",
+  "You make everything better 🌸",
+  "Always, always, always 🧸"
+];
+let pIdx = 0, cIdx = 0, deleting = false;
+function initTypewriter() { typeLoop(); }
+function typeLoop() {
+  const el = document.getElementById('tw-text');
+  const cur = phrases[pIdx];
+  if (!deleting) {
+    el.textContent = cur.substring(0, cIdx + 1);
+    cIdx++;
+    if (cIdx === cur.length) { deleting = true; setTimeout(typeLoop, 2200); return; }
+  } else {
+    el.textContent = cur.substring(0, cIdx - 1);
+    cIdx--;
+    if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; }
+  }
+  setTimeout(typeLoop, deleting ? 50 : 90);
+}
+
+// ======= COUNTER =======
+function updateCounter() {
+  const start = new Date('2025-10-18');
+  const now = new Date();
+  const days = Math.ceil(Math.abs(now - start) / (1000 * 60 * 60 * 24));
+  const el = document.getElementById('day-count');
+  let d = 0;
+  const iv = setInterval(() => {
+    d += Math.ceil(days / 60);
+    if (d >= days) { d = days; clearInterval(iv); }
+    el.textContent = d;
+  }, 25);
+}
+
+// ======= MUSIC =======
+let musicPlaying = false;
+function toggleMusic() {
+  const audio = document.getElementById('bg-music');
+  const btn = document.getElementById('music-btn');
+  if (musicPlaying) {
+    audio.pause(); musicPlaying = false; btn.textContent = '♪ Play';
+  } else {
+    audio.play().catch(() => {}); musicPlaying = true; btn.textContent = '♫ Pause';
+  }
+}
+
+// ======= FLOATING EMOJIS =======
+const floatEmojis = ['💜','🌸','✨','🧸','🌙','💫'];
+function spawnFloater() {
+  const f = document.createElement('div');
+  f.classList.add('floater');
+  f.textContent = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+  f.style.left = Math.random() * 100 + 'vw';
+  f.style.fontSize = (14 + Math.random() * 18) + 'px';
+  const dur = 5 + Math.random() * 4;
+  f.style.animationDuration = dur + 's';
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), dur * 1000);
+}
+setInterval(spawnFloater, 700);
+
+// ======= HEART BURST =======
+function burstHearts(e) {
+  const count = 8;
+  for (let i = 0; i < count; i++) {
+    const h = document.createElement('div');
+    h.classList.add('heart-burst');
+    h.textContent = ['💜','🌸','✨'][Math.floor(Math.random() * 3)];
+    const angle = (i / count) * 360;
+    const dist = 50 + Math.random() * 50;
+    h.style.setProperty('--tx', Math.cos(angle * Math.PI/180) * dist + 'px');
+    h.style.setProperty('--ty', Math.sin(angle * Math.PI/180) * dist + 'px');
+    h.style.left = e.clientX - 12 + 'px';
+    h.style.top = e.clientY - 12 + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 800);
+  }
+}
+
+// ======= CONFETTI =======
+function fireConfetti() {
+  const colors = ['#f472b6','#a855f7','#818cf8','#c084fc','#fce7f3','#fdf4ff'];
+  for (let i = 0; i < 120; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.classList.add('confetti-piece');
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = 1.5 + Math.random() * 2 + 's';
+      c.style.animationDelay = Math.random() * 0.5 + 's';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      c.style.width = c.style.height = 5 + Math.random() * 8 + 'px';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, i * 20);
+  }
+  // spawn floaters too
+  for (let j = 0; j < 20; j++) setTimeout(spawnFloater, j * 80);
+}
+
+// ======= GAME =======
+let gScore = 0, gTime = 15, gLevel = 1, gBest = 0;
+let gActive = false, gTimerInterval, gMoveInterval;
+let gSpeed = 900; // ms between moves
+
+const targets = ['🧸','💜','🌸','✨','🎀'];
+
+function getLevel(s) {
+  if (s < 5) return { lvl: 1, label: '🌸 Easy', speed: 900, emoji: '🧸' };
+  if (s < 12) return { lvl: 2, label: '💜 Medium', speed: 650, emoji: '💜' };
+  if (s < 20) return { lvl: 3, label: '✨ Fast', speed: 420, emoji: '✨' };
+  return { lvl: 4, label: '🎀 SPEEDY!', speed: 250, emoji: '🎀' };
+}
+
+function startGame() {
+  if (gActive) return;
+  gActive = true; gScore = 0; gTime = 15;
+  document.getElementById('g-score').textContent = 0;
+  document.getElementById('g-time').textContent = 15;
+  document.getElementById('g-level').textContent = 1;
+  document.getElementById('game-result').textContent = '';
+  document.getElementById('game-start-btn').style.display = 'none';
+  document.getElementById('game-arena').style.display = 'block';
+
+  updateLevel();
+  moveTeddy();
+
+  gTimerInterval = setInterval(() => {
+    gTime--;
+    document.getElementById('g-time').textContent = gTime;
+    if (gTime <= 0) endGame();
+  }, 1000);
+
+  gMoveInterval = setInterval(() => {
+    if (gActive) moveTeddy();
+  }, gSpeed);
+}
+
+function updateLevel() {
+  const info = getLevel(gScore);
+  document.getElementById('g-level').textContent = info.lvl;
+  document.getElementById('teddy-target').textContent = info.emoji;
+  if (gActive) {
+    clearInterval(gMoveInterval);
+    gMoveInterval = setInterval(() => { if (gActive) moveTeddy(); }, info.speed);
+  }
+}
+
+function moveTeddy() {
+  const arena = document.getElementById('game-arena');
+  const teddy = document.getElementById('teddy-target');
+  const maxX = arena.clientWidth - 50;
+  const maxY = arena.clientHeight - 50;
+  teddy.style.left = Math.floor(Math.random() * maxX) + 'px';
+  teddy.style.top = Math.floor(Math.random() * maxY) + 'px';
+}
+
+function catchTeddy(e) {
+  e.stopPropagation();
+  if (!gActive) return;
+  gScore++;
+  document.getElementById('g-score').textContent = gScore;
+  updateLevel();
+
+  // Score pop
+  const pop = document.createElement('div');
+  pop.classList.add('score-pop');
+  pop.textContent = '+1 💜';
+  const arena = document.getElementById('game-arena');
+  const teddy = document.getElementById('teddy-target');
+  const r = teddy.getBoundingClientRect();
+  const ar = arena.getBoundingClientRect();
+  pop.style.left = (r.left - ar.left) + 'px';
+  pop.style.top = (r.top - ar.top) + 'px';
+  arena.appendChild(pop);
+  setTimeout(() => pop.remove(), 700);
+
+  moveTeddy();
+}
+
+function arenaMiss(e) {
+  if (!gActive || e.target.id === 'teddy-target') return;
+  const flash = document.createElement('div');
+  flash.classList.add('miss-flash');
+  document.getElementById('game-arena').appendChild(flash);
+  setTimeout(() => flash.remove(), 300);
+}
+
+function endGame() {
+  clearInterval(gTimerInterval);
+  clearInterval(gMoveInterval);
+  gActive = false;
+  document.getElementById('game-arena').style.display = 'none';
+  const btn = document.getElementById('game-start-btn');
+  btn.style.display = 'inline-block';
+  btn.textContent = 'Play Again 💜';
+
+  if (gScore > gBest) { gBest = gScore; document.getElementById('g-best').textContent = gBest; }
+
+  const res = document.getElementById('game-result');
+  if (gScore >= 20) res.innerHTML = `Wow, <strong>${gScore}</strong> points! You're incredible!! 🥰✨`;
+  else if (gScore >= 12) res.innerHTML = `Amazing! <strong>${gScore}</strong> points! He's almost as fast as you! 🧸💜`;
+  else if (gScore >= 6) res.innerHTML = `<strong>${gScore}</strong> points! Pretty cute, just like you 🌸`;
+  else res.innerHTML = `<strong>${gScore}</strong> points! He's a slippery little guy 🧸`;
+}
+
+// ======= SCROLL NAV ACTIVE =======
+const sections = ['hero','notes','memories','game-section','finale'];
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 120;
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const a = document.querySelector(`nav a[href="#${id}"]`);
+    if (a) a.classList.toggle('active', el.offsetTop <= y && el.offsetTop + el.offsetHeight > y);
+  });
+});
+
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
